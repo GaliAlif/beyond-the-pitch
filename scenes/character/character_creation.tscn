@@ -1,0 +1,236 @@
+[gd_scene load_steps=5 format=3 uid="uid://reohdbpgdpvp"]
+
+[ext_resource type="Theme" path="res://assets/fonts/retro_theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://dig3prhy73l8b" path="res://scripts/ui/character_creation.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://cl67xh7c20uh2" path="res://assets/backgrounds/stadium_menu_bg.png" id="3_bg"]
+[ext_resource type="Texture2D" uid="uid://cegjebn42ny05" path="res://assets/sprites/player_user.png" id="4_player"]
+
+[node name="CharacterCreation" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Overlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0392157, 0.0666667, 0.12549, 0.72)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 20
+
+[node name="RootVBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Margin/RootVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.823529, 0.258824, 1)
+theme_override_font_sizes/font_size = 26
+text = "CREATE YOUR FOOTBALLER"
+horizontal_alignment = 1
+
+[node name="ContentHBox" type="HBoxContainer" parent="Margin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="FormPanel" type="PanelContainer" parent="Margin/RootVBox/ContentHBox"]
+custom_minimum_size = Vector2(430, 0)
+layout_mode = 2
+
+[node name="FormVBox" type="VBoxContainer" parent="Margin/RootVBox/ContentHBox/FormPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="FormTitle" type="Label" parent="Margin/RootVBox/ContentHBox/FormPanel/FormVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.454902, 0.768627, 0.992157, 1)
+theme_override_font_sizes/font_size = 18
+text = "PLAYER IDENTITY"
+
+[node name="NameLabel" type="Label" parent="Margin/RootVBox/ContentHBox/FormPanel/FormVBox"]
+layout_mode = 2
+text = "Player Name"
+
+[node name="NameRow" type="HBoxContainer" parent="Margin/RootVBox/ContentHBox/FormPanel/FormVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NameInput" type="LineEdit" parent="Margin/RootVBox/ContentHBox/FormPanel/FormVBox/NameRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Enter name..."
+max_length = 24
+
+[node name="RandomButton" type="Button" parent="Margin/RootVBox/ContentHBox/FormPanel/FormVBox/NameRow"]
+layout_mode = 2
+text = "RANDOM"
+
+[node name="AgeLabel" type="Label" parent="Margin/RootVBox/ContentHBox/FormPanel/FormVBox"]
+layout_mode = 2
+text = "Age (Default: 16)"
+
+[node name="AgeInput" type="SpinBox" parent="Margin/RootVBox/ContentHBox/FormPanel/FormVBox"]
+layout_mode = 2
+min_value = 15.0
+max_value = 25.0
+value = 16.0
+
+[node name="NationalityLabel" type="Label" parent="Margin/RootVBox/ContentHBox/FormPanel/FormVBox"]
+layout_mode = 2
+text = "Nationality"
+
+[node name="NationalityInput" type="LineEdit" parent="Margin/RootVBox/ContentHBox/FormPanel/FormVBox"]
+layout_mode = 2
+text = "Indonesia"
+max_length = 24
+
+[node name="PositionLabel" type="Label" parent="Margin/RootVBox/ContentHBox/FormPanel/FormVBox"]
+layout_mode = 2
+text = "Position"
+
+[node name="PositionOption" type="OptionButton" parent="Margin/RootVBox/ContentHBox/FormPanel/FormVBox"]
+layout_mode = 2
+
+[node name="FootLabel" type="Label" parent="Margin/RootVBox/ContentHBox/FormPanel/FormVBox"]
+layout_mode = 2
+text = "Preferred Foot"
+
+[node name="FootOption" type="OptionButton" parent="Margin/RootVBox/ContentHBox/FormPanel/FormVBox"]
+layout_mode = 2
+
+[node name="RoleDescLabel" type="Label" parent="Margin/RootVBox/ContentHBox/FormPanel/FormVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.752941, 0.87451, 0.968627, 1)
+theme_override_font_sizes/font_size = 13
+text = "Striker role summary."
+autowrap_mode = 3
+
+[node name="ClubInfoLabel" type="Label" parent="Margin/RootVBox/ContentHBox/FormPanel/FormVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.560784, 0.909804, 0.67451, 1)
+theme_override_font_sizes/font_size = 13
+text = "Starting Club: Garuda Youth FC"
+autowrap_mode = 3
+
+[node name="ErrorLabel" type="Label" parent="Margin/RootVBox/ContentHBox/FormPanel/FormVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.454902, 0.454902, 1)
+theme_override_font_sizes/font_size = 13
+text = ""
+autowrap_mode = 3
+
+[node name="PreviewPanel" type="PanelContainer" parent="Margin/RootVBox/ContentHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PreviewVBox" type="VBoxContainer" parent="Margin/RootVBox/ContentHBox/PreviewPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PreviewHeader" type="HBoxContainer" parent="Margin/RootVBox/ContentHBox/PreviewPanel/PreviewVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="SpritePreview" type="TextureRect" parent="Margin/RootVBox/ContentHBox/PreviewPanel/PreviewVBox/PreviewHeader"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("4_player")
+stretch_mode = 5
+
+[node name="IdentityVBox" type="VBoxContainer" parent="Margin/RootVBox/ContentHBox/PreviewPanel/PreviewVBox/PreviewHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="PreviewNameLabel" type="Label" parent="Margin/RootVBox/ContentHBox/PreviewPanel/PreviewVBox/PreviewHeader/IdentityVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Bima Pratama"
+
+[node name="PreviewMetaLabel" type="Label" parent="Margin/RootVBox/ContentHBox/PreviewPanel/PreviewVBox/PreviewHeader/IdentityVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.701961, 0.819608, 0.941176, 1)
+theme_override_font_sizes/font_size = 14
+text = "ST • Age 16 • Indonesia • Right Foot"
+
+[node name="OvrBox" type="VBoxContainer" parent="Margin/RootVBox/ContentHBox/PreviewPanel/PreviewVBox/PreviewHeader"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+alignment = 1
+
+[node name="OvrCaption" type="Label" parent="Margin/RootVBox/ContentHBox/PreviewPanel/PreviewVBox/PreviewHeader/OvrBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.823529, 0.258824, 1)
+theme_override_font_sizes/font_size = 13
+text = "OVERALL"
+horizontal_alignment = 1
+
+[node name="OvrValueLabel" type="Label" parent="Margin/RootVBox/ContentHBox/PreviewPanel/PreviewVBox/PreviewHeader/OvrBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.321569, 0.921569, 0.568627, 1)
+theme_override_font_sizes/font_size = 32
+text = "59"
+horizontal_alignment = 1
+
+[node name="Sep" type="HSeparator" parent="Margin/RootVBox/ContentHBox/PreviewPanel/PreviewVBox"]
+layout_mode = 2
+
+[node name="AttrScroll" type="ScrollContainer" parent="Margin/RootVBox/ContentHBox/PreviewPanel/PreviewVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AttrGrid" type="GridContainer" parent="Margin/RootVBox/ContentHBox/PreviewPanel/PreviewVBox/AttrScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 14
+columns = 2
+
+[node name="FooterHBox" type="HBoxContainer" parent="Margin/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BackButton" type="Button" parent="Margin/RootVBox/FooterHBox"]
+custom_minimum_size = Vector2(180, 46)
+layout_mode = 2
+text = "< BACK TO MENU"
+
+[node name="Spacer" type="Control" parent="Margin/RootVBox/FooterHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StartButton" type="Button" parent="Margin/RootVBox/FooterHBox"]
+custom_minimum_size = Vector2(260, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "SIGN CONTRACT & START >"

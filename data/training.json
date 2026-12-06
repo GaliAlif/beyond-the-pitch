@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "trainings": [
+    {
+      "id": "sprint",
+      "name": "Sprint Intervals",
+      "category": "Physical",
+      "description": "Explosive 40m shuttle sprints across the touchline to boost top speed.",
+      "energy_cost": 18,
+      "fatigue_gain": 12,
+      "xp_reward": 28,
+      "money_cost": 0,
+      "attribute_gains": {
+        "pace": 2,
+        "agility": 1
+      },
+      "accent_color": "#F59E0B"
+    },
+    {
+      "id": "finishing",
+      "name": "Finishing Drill",
+      "category": "Technical",
+      "description": "One-touch strikes and curlers inside the box to sharpen goalscoring instincts.",
+      "energy_cost": 20,
+      "fatigue_gain": 10,
+      "xp_reward": 32,
+      "money_cost": 0,
+      "attribute_gains": {
+        "shooting": 2,
+        "composure": 1
+      },
+      "accent_color": "#EF4444"
+    },
+    {
+      "id": "ball_control",
+      "name": "Ball Control",
+      "category": "Technical",
+      "description": "Tight cone slaloms and aerial trap routines to master close control.",
+      "energy_cost": 18,
+      "fatigue_gain": 10,
+      "xp_reward": 30,
+      "money_cost": 0,
+      "attribute_gains": {
+        "dribbling": 2,
+        "first_touch": 2
+      },
+      "accent_color": "#10B981"
+    },
+    {
+      "id": "passing_drill",
+      "name": "Passing Drill",
+      "category": "Technical",
+      "description": "Rondo triangles and weighted through-balls to elevate distribution.",
+      "energy_cost": 16,
+      "fatigue_gain": 8,
+      "xp_reward": 28,
+      "money_cost": 0,
+      "attribute_gains": {
+        "passing": 2,
+        "vision": 1
+      },
+      "accent_color": "#3B82F6"
+    },
+    {
+      "id": "gym",
+      "name": "Gym Conditioning",
+      "category": "Physical",
+      "description": "Core power and lower-body strength work to win shoulder-to-shoulder duels.",
+      "energy_cost": 22,
+      "fatigue_gain": 15,
+      "xp_reward": 34,
+      "money_cost": 0,
+      "attribute_gains": {
+        "strength": 2,
+        "stamina": 1
+      },
+      "accent_color": "#A855F7"
+    },
+    {
+      "id": "tactical_training",
+      "name": "Tactical Training",
+      "category": "Mental",
+      "description": "Video analysis and shadow-play shape drills for smarter off-ball movement.",
+      "energy_cost": 14,
+      "fatigue_gain": 6,
+      "xp_reward": 26,
+      "money_cost": 0,
+      "attribute_gains": {
+        "positioning": 2,
+        "decisions": 1
+      },
+      "accent_color": "#06B6D4"
+    }
+  ],
+  "recovery_options": [
+    {
+      "id": "light_rest",
+      "name": "Rest & Stretch",
+      "description": "Take a recovery day with stretching and sleep. Restores energy and eases fatigue.",
+      "energy_restore": 35,
+      "fatigue_reduce": 25,
+      "money_cost": 0
+    },
+    {
+      "id": "physio_session",
+      "name": "Sports Physio",
+      "description": "Ice bath and massage therapy. Rapidly restores energy and clears heavy fatigue.",
+      "energy_restore": 65,
+      "fatigue_reduce": 50,
+      "money_cost": 60
+    }
+  ]
+}

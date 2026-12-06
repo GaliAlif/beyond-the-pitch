@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="PlayerData" load_steps=2 format=3 uid="uid://by74hbknx6vkp"]
+
+[ext_resource type="Script" uid="uid://dqt7b1ue0n8h3" path="res://scripts/player/player_data.gd" id="1_player_data"]
+
+[resource]
+script = ExtResource("1_player_data")
+player_name = "Bima Pratama"
+age = 16
+nationality = "Indonesia"
+position = "ST"
+preferred_foot = "Right"
+level = 1
+xp = 0
+xp_to_next_level = 100
+money = 250
+energy = 100
+max_energy = 100
+fatigue = 0
+current_club_id = "garuda_youth_fc"
+season = 1
+week = 1
+pace = 61
+stamina = 55
+strength = 55
+agility = 54
+shooting = 64
+passing = 52
+dribbling = 57
+first_touch = 58
+vision = 50
+composure = 58
+decisions = 50
+positioning = 62
+tackling = 34
+marking = 32
+interceptions = 43
+reflexes = 25
+handling = 25
+matches_played = 0
+wins = 0
+draws = 0
+losses = 0
+goals = 0
+assists = 0
+passes_attempted = 0
+passes_completed = 0
+shots = 0
+tackles = 0
+total_rating_sum = 0.0
+best_match_rating = 0.0
+man_of_the_match_awards = 0

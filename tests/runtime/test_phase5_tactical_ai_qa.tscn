@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/runtime/test_phase5_tactical_ai_qa.gd" id="1_qa"]
+
+[node name="Phase5TacticalAIQA" type="Node"]
+script = ExtResource("1_qa")

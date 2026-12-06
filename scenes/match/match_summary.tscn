@@ -1,0 +1,115 @@
+[gd_scene load_steps=4 format=3 uid="uid://cui8n764qlkur"]
+
+[ext_resource type="Theme" path="res://assets/fonts/retro_theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://dmvjt64x68bxv" path="res://scripts/match/match_summary.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://cl67xh7c20uh2" path="res://assets/backgrounds/stadium_menu_bg.png" id="3_bg"]
+
+[node name="MatchSummary" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Overlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0392157, 0.0666667, 0.12549, 0.78)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SummaryPanel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(860, 560)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center/SummaryPanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ResultLabel" type="Label" parent="Center/SummaryPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.321569, 0.941176, 0.560784, 1)
+theme_override_font_sizes/font_size = 28
+text = "FULL TIME  •  VICTORY"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="Center/SummaryPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.823529, 0.258824, 1)
+theme_override_font_sizes/font_size = 24
+text = "Garuda Youth FC   2  -  1   Persibaya United U19"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="RatingPanel" type="PanelContainer" parent="Center/SummaryPanel/VBox"]
+layout_mode = 2
+
+[node name="RatingHBox" type="HBoxContainer" parent="Center/SummaryPanel/VBox/RatingPanel"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 24
+
+[node name="MotmLabel" type="Label" parent="Center/SummaryPanel/VBox/RatingPanel/RatingHBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.823529, 0.258824, 1)
+theme_override_font_sizes/font_size = 18
+text = "MATCH RATING"
+
+[node name="RatingValueLabel" type="Label" parent="Center/SummaryPanel/VBox/RatingPanel/RatingHBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "7.5 / 10.0"
+
+[node name="StatsPanel" type="PanelContainer" parent="Center/SummaryPanel/VBox"]
+layout_mode = 2
+
+[node name="StatsGridLabel" type="Label" parent="Center/SummaryPanel/VBox/StatsPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "GOALS: 0 | ASSISTS: 0 | SHOTS: 0 | PASSES: 0/0 | TACKLES: 0"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="RewardsPanel" type="PanelContainer" parent="Center/SummaryPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RewardsLabel" type="Label" parent="Center/SummaryPanel/VBox/RewardsPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.678431, 0.941176, 0.745098, 1)
+theme_override_font_sizes/font_size = 15
+text = "XP EARNED: +50 XP"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ContinueBtn" type="Button" parent="Center/SummaryPanel/VBox"]
+custom_minimum_size = Vector2(320, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+text = "RETURN TO CAREER DASHBOARD"

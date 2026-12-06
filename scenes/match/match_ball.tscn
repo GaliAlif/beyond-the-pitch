@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://cday06vacundg"]
+
+[ext_resource type="Script" uid="uid://bnyqm5pti0snv" path="res://scripts/match/match_ball.gd" id="1_ball_script"]
+[ext_resource type="Texture2D" uid="uid://dsatj7cpho3jx" path="res://assets/sprites/football.png" id="2_ball_tex"]
+
+[node name="MatchBall" type="Node2D"]
+z_index = 10
+script = ExtResource("1_ball_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_ball_tex")

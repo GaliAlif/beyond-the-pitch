@@ -1,0 +1,414 @@
+[gd_scene load_steps=6 format=3 uid="uid://dwd20a0v55lif"]
+
+[ext_resource type="Theme" path="res://assets/fonts/retro_theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://db538gsj6aofh" path="res://scripts/career/career_dashboard.gd" id="2_dash_script"]
+[ext_resource type="Script" uid="uid://wtwpax81jfmn" path="res://scripts/career/training_panel.gd" id="3_train_script"]
+[ext_resource type="Texture2D" uid="uid://cl67xh7c20uh2" path="res://assets/backgrounds/stadium_menu_bg.png" id="4_bg"]
+[ext_resource type="Texture2D" uid="uid://cegjebn42ny05" path="res://assets/sprites/player_user.png" id="5_player"]
+
+[node name="CareerDashboard" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_dash_script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Overlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0392157, 0.0666667, 0.12549, 0.78)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="RootVBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TopHUD" type="PanelContainer" parent="Margin/RootVBox"]
+layout_mode = 2
+
+[node name="HUDHBox" type="HBoxContainer" parent="Margin/RootVBox/TopHUD"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PlayerSprite" type="TextureRect" parent="Margin/RootVBox/TopHUD/HUDHBox"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+texture = ExtResource("5_player")
+stretch_mode = 5
+
+[node name="IdentityBox" type="VBoxContainer" parent="Margin/RootVBox/TopHUD/HUDHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="PlayerNameLabel" type="Label" parent="Margin/RootVBox/TopHUD/HUDHBox/IdentityBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.823529, 0.258824, 1)
+theme_override_font_sizes/font_size = 20
+text = "Bima Pratama (ST)"
+
+[node name="PlayerSubLabel" type="Label" parent="Margin/RootVBox/TopHUD/HUDHBox/IdentityBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.752941, 0.866667, 0.968627, 1)
+theme_override_font_sizes/font_size = 13
+text = "Age 16 • Indonesia • Garuda Youth FC • Season 1 Week 1"
+
+[node name="OvrBox" type="VBoxContainer" parent="Margin/RootVBox/TopHUD/HUDHBox"]
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+alignment = 1
+
+[node name="OvrCaption" type="Label" parent="Margin/RootVBox/TopHUD/HUDHBox/OvrBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.823529, 0.258824, 1)
+theme_override_font_sizes/font_size = 12
+text = "OVR"
+horizontal_alignment = 1
+
+[node name="OvrValueLabel" type="Label" parent="Margin/RootVBox/TopHUD/HUDHBox/OvrBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.321569, 0.921569, 0.568627, 1)
+theme_override_font_sizes/font_size = 28
+text = "59"
+horizontal_alignment = 1
+
+[node name="BarsBox" type="VBoxContainer" parent="Margin/RootVBox/TopHUD/HUDHBox"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 3
+
+[node name="XpLabel" type="Label" parent="Margin/RootVBox/TopHUD/HUDHBox/BarsBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "LV.1   XP: 0 / 100"
+
+[node name="XpBar" type="ProgressBar" parent="Margin/RootVBox/TopHUD/HUDHBox/BarsBox"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+show_percentage = false
+
+[node name="EnergyLabel" type="Label" parent="Margin/RootVBox/TopHUD/HUDHBox/BarsBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "ENERGY: 100/100   FATIGUE: 0%"
+
+[node name="EnergyBar" type="ProgressBar" parent="Margin/RootVBox/TopHUD/HUDHBox/BarsBox"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="EconomyBox" type="VBoxContainer" parent="Margin/RootVBox/TopHUD/HUDHBox"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+alignment = 1
+
+[node name="MoneyLabel" type="Label" parent="Margin/RootVBox/TopHUD/HUDHBox/EconomyBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.423529, 0.941176, 0.627451, 1)
+theme_override_font_sizes/font_size = 18
+text = "MONEY: $250"
+horizontal_alignment = 2
+
+[node name="StatusMetaLabel" type="Label" parent="Margin/RootVBox/TopHUD/HUDHBox/EconomyBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.768627, 0.858824, 0.956863, 1)
+theme_override_font_sizes/font_size = 12
+text = "STAMINA: 55 • WAGE: $150/wk"
+horizontal_alignment = 2
+
+[node name="BodyHBox" type="HBoxContainer" parent="Margin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="NavPanel" type="PanelContainer" parent="Margin/RootVBox/BodyHBox"]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+
+[node name="NavVBox" type="VBoxContainer" parent="Margin/RootVBox/BodyHBox/NavPanel"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="NavTitle" type="Label" parent="Margin/RootVBox/BodyHBox/NavPanel/NavVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.454902, 0.768627, 0.992157, 1)
+theme_override_font_sizes/font_size = 14
+text = "CAREER HUB"
+horizontal_alignment = 1
+
+[node name="ProfileBtn" type="Button" parent="Margin/RootVBox/BodyHBox/NavPanel/NavVBox"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "PROFILE"
+
+[node name="TrainingBtn" type="Button" parent="Margin/RootVBox/BodyHBox/NavPanel/NavVBox"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "TRAINING"
+
+[node name="MatchdayBtn" type="Button" parent="Margin/RootVBox/BodyHBox/NavPanel/NavVBox"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "MATCHDAY"
+
+[node name="NewsBtn" type="Button" parent="Margin/RootVBox/BodyHBox/NavPanel/NavVBox"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "CAREER NEWS"
+
+[node name="SepClub" type="HSeparator" parent="Margin/RootVBox/BodyHBox/NavPanel/NavVBox"]
+layout_mode = 2
+
+[node name="ClubMgmtTitle" type="Label" parent="Margin/RootVBox/BodyHBox/NavPanel/NavVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.823529, 0.258824, 1)
+theme_override_font_sizes/font_size = 13
+text = "CLUB MANAGEMENT"
+horizontal_alignment = 1
+
+[node name="TransfersBtn" type="Button" parent="Margin/RootVBox/BodyHBox/NavPanel/NavVBox"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "TRANSFERS"
+
+[node name="NegotiationsBtn" type="Button" parent="Margin/RootVBox/BodyHBox/NavPanel/NavVBox"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "NEGOTIATIONS"
+
+[node name="ContractsBtn" type="Button" parent="Margin/RootVBox/BodyHBox/NavPanel/NavVBox"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "CONTRACTS"
+
+[node name="SquadBtn" type="Button" parent="Margin/RootVBox/BodyHBox/NavPanel/NavVBox"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "SQUAD"
+
+[node name="Sep" type="HSeparator" parent="Margin/RootVBox/BodyHBox/NavPanel/NavVBox"]
+layout_mode = 2
+
+[node name="SaveBtn" type="Button" parent="Margin/RootVBox/BodyHBox/NavPanel/NavVBox"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "SAVE CAREER"
+
+[node name="MenuBtn" type="Button" parent="Margin/RootVBox/BodyHBox/NavPanel/NavVBox"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+text = "MAIN MENU"
+
+[node name="Spacer" type="Control" parent="Margin/RootVBox/BodyHBox/NavPanel/NavVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ToastLabel" type="Label" parent="Margin/RootVBox/BodyHBox/NavPanel/NavVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ContentPanel" type="PanelContainer" parent="Margin/RootVBox/BodyHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContentStack" type="Control" parent="Margin/RootVBox/BodyHBox/ContentPanel"]
+layout_mode = 2
+
+[node name="ProfileView" type="VBoxContainer" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="ProfileHeader" type="Label" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack/ProfileView"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.823529, 0.258824, 1)
+theme_override_font_sizes/font_size = 20
+text = "PLAYER PROFILE & CAREER STATISTICS"
+
+[node name="StatsPanel" type="PanelContainer" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack/ProfileView"]
+layout_mode = 2
+
+[node name="CareerStatsLabel" type="Label" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack/ProfileView/StatsPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "MATCHES: 0 | GOALS: 0 | ASSISTS: 0"
+autowrap_mode = 3
+
+[node name="AttrScroll" type="ScrollContainer" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack/ProfileView"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ProfileAttrGrid" type="GridContainer" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack/ProfileView/AttrScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 14
+columns = 2
+
+[node name="TrainingView" type="VBoxContainer" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+script = ExtResource("3_train_script")
+
+[node name="TrainingHeader" type="Label" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack/TrainingView"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.823529, 0.258824, 1)
+theme_override_font_sizes/font_size = 20
+text = "TRAINING GROUND & RECOVERY"
+
+[node name="FeedbackLabel" type="Label" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack/TrainingView"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.662745, 0.835294, 0.968627, 1)
+theme_override_font_sizes/font_size = 14
+text = "Choose a drill to build attributes and earn XP, or recover to restore energy."
+autowrap_mode = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack/TrainingView"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ContentVBox" type="VBoxContainer" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack/TrainingView/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="DrillsGrid" type="GridContainer" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack/TrainingView/Scroll/ContentVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 3
+
+[node name="RecoveryTitle" type="Label" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack/TrainingView/Scroll/ContentVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.352941, 0.901961, 0.65098, 1)
+theme_override_font_sizes/font_size = 16
+text = "RECOVERY & FITNESS"
+
+[node name="RecoveryBox" type="HBoxContainer" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack/TrainingView/Scroll/ContentVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="MatchdayView" type="VBoxContainer" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="MatchdayHeader" type="Label" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack/MatchdayView"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.823529, 0.258824, 1)
+theme_override_font_sizes/font_size = 20
+text = "UPCOMING MATCHDAY FIXTURE"
+
+[node name="FixturePanel" type="PanelContainer" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack/MatchdayView"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FixtureVBox" type="VBoxContainer" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack/MatchdayView/FixturePanel"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 18
+
+[node name="MatchFixtureLabel" type="Label" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack/MatchdayView/FixturePanel/FixtureVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.823529, 0.258824, 1)
+theme_override_font_sizes/font_size = 24
+text = "Garuda Youth FC VS Persibaya United U19"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="MatchDetailsLabel" type="Label" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack/MatchdayView/FixturePanel/FixtureVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Match details..."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="MatchWarningLabel" type="Label" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack/MatchdayView/FixturePanel/FixtureVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.454902, 0.454902, 1)
+theme_override_font_sizes/font_size = 15
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="KickoffButton" type="Button" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack/MatchdayView/FixturePanel/FixtureVBox"]
+custom_minimum_size = Vector2(300, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "PLAY MATCH (KICK OFF!)"
+
+[node name="NewsView" type="VBoxContainer" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="NewsHeader" type="Label" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack/NewsView"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.823529, 0.258824, 1)
+theme_override_font_sizes/font_size = 20
+text = "CAREER NEWS & HEADLINES"
+
+[node name="NewsScroll" type="ScrollContainer" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack/NewsView"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="NewsList" type="VBoxContainer" parent="Margin/RootVBox/BodyHBox/ContentPanel/ContentStack/NewsView/NewsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10

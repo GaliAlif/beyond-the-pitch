@@ -1,0 +1,19 @@
+# Godot 4+ generated caches & local editor artifacts
+.godot/
+.import/
+override.cfg
+
+# Exported build binaries (generated outputs; do not commit 95MB+ binaries)
+builds/
+
+# Temporary, log, and backup artifacts
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini

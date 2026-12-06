@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/runtime/test_phase1_11v11_qa.gd" id="1_p1_qa"]
+
+[node name="Phase111v11QA" type="Node"]
+script = ExtResource("1_p1_qa")

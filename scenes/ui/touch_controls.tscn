@@ -1,0 +1,110 @@
+[gd_scene load_steps=4 format=3 uid="uid://08s0b4mf1ieh"]
+
+[ext_resource type="Theme" path="res://assets/fonts/retro_theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://b1tk0sinupnve" path="res://scripts/ui/touch_controls.gd" id="2_touch_script"]
+[ext_resource type="Script" uid="uid://bnht4xe8wjdvi" path="res://scripts/ui/virtual_joystick.gd" id="3_joy_script"]
+
+[node name="TouchControls" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_touch_script")
+
+[node name="LeftMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -188.0
+offset_right = 196.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VirtualJoystick" type="Control" parent="LeftMargin"]
+custom_minimum_size = Vector2(148, 148)
+layout_mode = 2
+script = ExtResource("3_joy_script")
+
+[node name="RightMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -256.0
+offset_top = -182.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="ActionGrid" type="GridContainer" parent="RightMargin"]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="PassBtn" type="Button" parent="RightMargin/ActionGrid"]
+self_modulate = Color(0.32, 0.76, 1, 0.94)
+custom_minimum_size = Vector2(106, 66)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "PASS"
+
+[node name="ShootBtn" type="Button" parent="RightMargin/ActionGrid"]
+self_modulate = Color(1, 0.34, 0.34, 0.95)
+custom_minimum_size = Vector2(106, 66)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "SHOOT"
+
+[node name="SprintBtn" type="Button" parent="RightMargin/ActionGrid"]
+self_modulate = Color(1, 0.78, 0.18, 0.94)
+custom_minimum_size = Vector2(106, 66)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "SPRINT"
+
+[node name="TackleBtn" type="Button" parent="RightMargin/ActionGrid"]
+self_modulate = Color(0.24, 0.88, 0.56, 0.94)
+custom_minimum_size = Vector2(106, 66)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "TACKLE"
+
+[node name="SwitchMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -256.0
+offset_top = -242.0
+offset_bottom = -182.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 8
+
+[node name="SwitchBtn" type="Button" parent="SwitchMargin"]
+self_modulate = Color(0.68, 0.46, 1, 0.94)
+custom_minimum_size = Vector2(224, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "SWITCH"

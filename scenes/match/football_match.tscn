@@ -1,0 +1,237 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/match/football_match.gd" id="1_match_script"]
+[ext_resource type="Script" path="res://scripts/match/pitch_renderer.gd" id="2_pitch_renderer"]
+[ext_resource type="Script" path="res://scripts/match/match_camera.gd" id="3_camera_script"]
+[ext_resource type="Script" path="res://scripts/match/match_input.gd" id="4_input_script"]
+[ext_resource type="Script" path="res://scripts/match/match_ai_controller.gd" id="5_ai_script"]
+[ext_resource type="PackedScene" path="res://scenes/match/match_ball.tscn" id="6_ball_scene"]
+[ext_resource type="Theme" path="res://assets/fonts/retro_theme.tres" id="7_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="8_touch_scene"]
+[ext_resource type="PackedScene" path="res://scenes/ui/tactical_minimap.tscn" id="9_minimap_scene"]
+[ext_resource type="Script" path="res://scripts/ui/player_control_hud.gd" id="10_control_hud_script"]
+
+[node name="FootballMatch" type="Node2D"]
+script = ExtResource("1_match_script")
+
+[node name="PitchRenderer" type="Node2D" parent="."]
+script = ExtResource("2_pitch_renderer")
+
+[node name="MatchCamera" type="Camera2D" parent="."]
+position = Vector2(1240, 800)
+script = ExtResource("3_camera_script")
+
+[node name="MatchInput" type="Node" parent="."]
+script = ExtResource("4_input_script")
+
+[node name="MatchAIController" type="Node" parent="."]
+script = ExtResource("5_ai_script")
+
+[node name="PlayersLayer" type="Node2D" parent="."]
+
+[node name="MatchBall" parent="." instance=ExtResource("6_ball_scene")]
+position = Vector2(1240, 800)
+
+[node name="HUDLayer" type="CanvasLayer" parent="."]
+
+[node name="HUDRoot" type="Control" parent="HUDLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("7_theme")
+
+[node name="TopBar" type="HBoxContainer" parent="HUDLayer/HUDRoot"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 14.0
+offset_top = 8.0
+offset_right = -14.0
+offset_bottom = 66.0
+grow_horizontal = 2
+theme_override_constants/separation = 10
+
+[node name="ScorePanel" type="PanelContainer" parent="HUDLayer/HUDRoot/TopBar"]
+layout_mode = 2
+
+[node name="ScoreHBox" type="HBoxContainer" parent="HUDLayer/HUDRoot/TopBar/ScorePanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HomeNameLabel" type="Label" parent="HUDLayer/HUDRoot/TopBar/ScorePanel/ScoreHBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.454902, 0.454902, 1)
+theme_override_font_sizes/font_size = 18
+text = "GYF"
+
+[node name="ScoreLabel" type="Label" parent="HUDLayer/HUDRoot/TopBar/ScorePanel/ScoreHBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.823529, 0.258824, 1)
+theme_override_font_sizes/font_size = 22
+text = "0  -  0"
+
+[node name="AwayNameLabel" type="Label" parent="HUDLayer/HUDRoot/TopBar/ScorePanel/ScoreHBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.454902, 0.768627, 0.992157, 1)
+theme_override_font_sizes/font_size = 18
+text = "PBU"
+
+[node name="ClockSep" type="VSeparator" parent="HUDLayer/HUDRoot/TopBar/ScorePanel/ScoreHBox"]
+layout_mode = 2
+
+[node name="ClockLabel" type="Label" parent="HUDLayer/HUDRoot/TopBar/ScorePanel/ScoreHBox"]
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.321569, 0.921569, 0.568627, 1)
+theme_override_font_sizes/font_size = 20
+text = "00'"
+horizontal_alignment = 1
+
+[node name="StatsPanel" type="PanelContainer" parent="HUDLayer/HUDRoot/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StatsHBox" type="HBoxContainer" parent="HUDLayer/HUDRoot/TopBar/StatsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PlayerStatsLabel" type="Label" parent="HUDLayer/HUDRoot/TopBar/StatsPanel/StatsHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "[4-3-3]  G:0  A:0  S:0  P:0/0  T:0"
+
+[node name="StaminaCaption" type="Label" parent="HUDLayer/HUDRoot/TopBar/StatsPanel/StatsHBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "STA"
+
+[node name="StaminaBar" type="ProgressBar" parent="HUDLayer/HUDRoot/TopBar/StatsPanel/StatsHBox"]
+custom_minimum_size = Vector2(100, 14)
+layout_mode = 2
+size_flags_vertical = 4
+value = 100.0
+show_percentage = false
+
+[node name="CamToggleBtn" type="Button" parent="HUDLayer/HUDRoot/TopBar"]
+custom_minimum_size = Vector2(106, 0)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 13
+text = "CAM: STD"
+
+[node name="TouchToggleBtn" type="Button" parent="HUDLayer/HUDRoot/TopBar"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 13
+text = "TOUCH UI"
+
+[node name="PauseBtn" type="Button" parent="HUDLayer/HUDRoot/TopBar"]
+custom_minimum_size = Vector2(82, 0)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 13
+text = "PAUSE"
+
+[node name="BannerCenter" type="CenterContainer" parent="HUDLayer/HUDRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BannerPanel" type="PanelContainer" parent="HUDLayer/HUDRoot/BannerCenter"]
+visible = false
+custom_minimum_size = Vector2(460, 120)
+layout_mode = 2
+
+[node name="BannerVBox" type="VBoxContainer" parent="HUDLayer/HUDRoot/BannerCenter/BannerPanel"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="BannerTitle" type="Label" parent="HUDLayer/HUDRoot/BannerCenter/BannerPanel/BannerVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.823529, 0.258824, 1)
+theme_override_font_sizes/font_size = 32
+text = "KICK OFF!"
+horizontal_alignment = 1
+
+[node name="BannerSub" type="Label" parent="HUDLayer/HUDRoot/BannerCenter/BannerPanel/BannerVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Garuda Youth FC vs Persibaya United U19"
+horizontal_alignment = 1
+
+[node name="TacticalMinimap" parent="HUDLayer/HUDRoot" instance=ExtResource("9_minimap_scene")]
+layout_mode = 1
+
+[node name="PlayerControlHUD" type="PanelContainer" parent="HUDLayer/HUDRoot"]
+layout_mode = 1
+offset_left = 14.0
+offset_top = 74.0
+offset_right = 310.0
+offset_bottom = 128.0
+mouse_filter = 2
+script = ExtResource("10_control_hud_script")
+
+[node name="TouchControls" parent="HUDLayer/HUDRoot" instance=ExtResource("8_touch_scene")]
+layout_mode = 1
+
+[node name="PauseOverlay" type="ColorRect" parent="HUDLayer/HUDRoot"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.05, 0.1, 0.72)
+
+[node name="Center" type="CenterContainer" parent="HUDLayer/HUDRoot/PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PausePanel" type="PanelContainer" parent="HUDLayer/HUDRoot/PauseOverlay/Center"]
+custom_minimum_size = Vector2(380, 230)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="HUDLayer/HUDRoot/PauseOverlay/Center/PausePanel"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="PauseTitle" type="Label" parent="HUDLayer/HUDRoot/PauseOverlay/Center/PausePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.980392, 0.823529, 0.258824, 1)
+theme_override_font_sizes/font_size = 24
+text = "MATCH PAUSED"
+horizontal_alignment = 1
+
+[node name="ControlsLabel" type="Label" parent="HUDLayer/HUDRoot/PauseOverlay/Center/PausePanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "WASD: Move | SPACE: Shoot | J: Pass | K: Sprint | L: Tackle | Q/Tab: Switch | C: Camera"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ResumeBtn" type="Button" parent="HUDLayer/HUDRoot/PauseOverlay/Center/PausePanel/VBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "RESUME MATCH"
+
+[node name="EndMatchBtn" type="Button" parent="HUDLayer/HUDRoot/PauseOverlay/Center/PausePanel/VBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "END MATCH & VIEW SUMMARY"

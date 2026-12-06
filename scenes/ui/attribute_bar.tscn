@@ -1,0 +1,31 @@
+[gd_scene load_steps=2 format=3 uid="uid://bauj4ecl6hffu"]
+
+[ext_resource type="Script" uid="uid://ck8ycstrjvs74" path="res://scripts/ui/attribute_bar.gd" id="1_attr_bar"]
+
+[node name="AttributeBar" type="HBoxContainer"]
+custom_minimum_size = Vector2(220, 24)
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+script = ExtResource("1_attr_bar")
+
+[node name="NameLabel" type="Label" parent="."]
+custom_minimum_size = Vector2(115, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Attribute"
+
+[node name="Bar" type="ProgressBar" parent="."]
+custom_minimum_size = Vector2(70, 14)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 100.0
+value = 50.0
+show_percentage = false
+
+[node name="ValueLabel" type="Label" parent="."]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "50"
+horizontal_alignment = 2

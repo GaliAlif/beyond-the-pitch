@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "formations": [
+    {
+      "id": "4-3-3",
+      "name": "4-3-3 Wing Attack",
+      "description": "Balanced four-man defense, dynamic midfield trio, and wide attacking front three.",
+      "attack_direction_compatible": [1, -1],
+      "slots": [
+        { "slot_index": 0, "slot_id": "GK", "role": "GK", "position": "GK", "line": "GK", "is_goalkeeper": true, "x": 0.032, "y": 0.50 },
+        { "slot_index": 1, "slot_id": "LB", "role": "LB", "position": "LB", "line": "DEF", "is_goalkeeper": false, "x": 0.165, "y": 0.16 },
+        { "slot_index": 2, "slot_id": "LCB", "role": "LCB", "position": "CB", "line": "DEF", "is_goalkeeper": false, "x": 0.145, "y": 0.39 },
+        { "slot_index": 3, "slot_id": "RCB", "role": "RCB", "position": "CB", "line": "DEF", "is_goalkeeper": false, "x": 0.145, "y": 0.61 },
+        { "slot_index": 4, "slot_id": "RB", "role": "RB", "position": "RB", "line": "DEF", "is_goalkeeper": false, "x": 0.165, "y": 0.84 },
+        { "slot_index": 5, "slot_id": "CDM", "role": "CDM", "position": "CDM", "line": "MID", "is_goalkeeper": false, "x": 0.270, "y": 0.50 },
+        { "slot_index": 6, "slot_id": "LCM", "role": "LCM", "position": "CM", "line": "MID", "is_goalkeeper": false, "x": 0.335, "y": 0.29 },
+        { "slot_index": 7, "slot_id": "RCM", "role": "RCM", "position": "CM", "line": "MID", "is_goalkeeper": false, "x": 0.335, "y": 0.71 },
+        { "slot_index": 8, "slot_id": "LW", "role": "LW", "position": "LW", "line": "FWD", "is_goalkeeper": false, "x": 0.435, "y": 0.18 },
+        { "slot_index": 9, "slot_id": "ST", "role": "ST", "position": "ST", "line": "FWD", "is_goalkeeper": false, "x": 0.465, "y": 0.50 },
+        { "slot_index": 10, "slot_id": "RW", "role": "RW", "position": "RW", "line": "FWD", "is_goalkeeper": false, "x": 0.435, "y": 0.82 }
+      ]
+    },
+    {
+      "id": "4-4-2",
+      "name": "4-4-2 Classic",
+      "description": "Two solid banks of four with a dual-striker partnership up front.",
+      "attack_direction_compatible": [1, -1],
+      "slots": [
+        { "slot_index": 0, "slot_id": "GK", "role": "GK", "position": "GK", "line": "GK", "is_goalkeeper": true, "x": 0.032, "y": 0.50 },
+        { "slot_index": 1, "slot_id": "LB", "role": "LB", "position": "LB", "line": "DEF", "is_goalkeeper": false, "x": 0.160, "y": 0.16 },
+        { "slot_index": 2, "slot_id": "LCB", "role": "LCB", "position": "CB", "line": "DEF", "is_goalkeeper": false, "x": 0.145, "y": 0.39 },
+        { "slot_index": 3, "slot_id": "RCB", "role": "RCB", "position": "CB", "line": "DEF", "is_goalkeeper": false, "x": 0.145, "y": 0.61 },
+        { "slot_index": 4, "slot_id": "RB", "role": "RB", "position": "RB", "line": "DEF", "is_goalkeeper": false, "x": 0.160, "y": 0.84 },
+        { "slot_index": 5, "slot_id": "LM", "role": "LM", "position": "LW", "line": "MID", "is_goalkeeper": false, "x": 0.315, "y": 0.16 },
+        { "slot_index": 6, "slot_id": "LCM", "role": "LCM", "position": "CM", "line": "MID", "is_goalkeeper": false, "x": 0.300, "y": 0.39 },
+        { "slot_index": 7, "slot_id": "RCM", "role": "RCM", "position": "CM", "line": "MID", "is_goalkeeper": false, "x": 0.300, "y": 0.61 },
+        { "slot_index": 8, "slot_id": "RM", "role": "RM", "position": "RW", "line": "MID", "is_goalkeeper": false, "x": 0.315, "y": 0.84 },
+        { "slot_index": 9, "slot_id": "LST", "role": "LST", "position": "ST", "line": "FWD", "is_goalkeeper": false, "x": 0.455, "y": 0.38 },
+        { "slot_index": 10, "slot_id": "RST", "role": "RST", "position": "ST", "line": "FWD", "is_goalkeeper": false, "x": 0.455, "y": 0.62 }
+      ]
+    },
+    {
+      "id": "4-2-3-1",
+      "name": "4-2-3-1 Modern Balance",
+      "description": "Double-pivot defensive shield behind three creative attacking midfielders and a lone striker.",
+      "attack_direction_compatible": [1, -1],
+      "slots": [
+        { "slot_index": 0, "slot_id": "GK", "role": "GK", "position": "GK", "line": "GK", "is_goalkeeper": true, "x": 0.032, "y": 0.50 },
+        { "slot_index": 1, "slot_id": "LB", "role": "LB", "position": "LB", "line": "DEF", "is_goalkeeper": false, "x": 0.160, "y": 0.16 },
+        { "slot_index": 2, "slot_id": "LCB", "role": "LCB", "position": "CB", "line": "DEF", "is_goalkeeper": false, "x": 0.142, "y": 0.39 },
+        { "slot_index": 3, "slot_id": "RCB", "role": "RCB", "position": "CB", "line": "DEF", "is_goalkeeper": false, "x": 0.142, "y": 0.61 },
+        { "slot_index": 4, "slot_id": "RB", "role": "RB", "position": "RB", "line": "DEF", "is_goalkeeper": false, "x": 0.160, "y": 0.84 },
+        { "slot_index": 5, "slot_id": "LCDM", "role": "LCDM", "position": "CDM", "line": "MID", "is_goalkeeper": false, "x": 0.255, "y": 0.38 },
+        { "slot_index": 6, "slot_id": "RCDM", "role": "RCDM", "position": "CDM", "line": "MID", "is_goalkeeper": false, "x": 0.255, "y": 0.62 },
+        { "slot_index": 7, "slot_id": "LAM", "role": "LAM", "position": "LW", "line": "MID", "is_goalkeeper": false, "x": 0.375, "y": 0.19 },
+        { "slot_index": 8, "slot_id": "CAM", "role": "CAM", "position": "CAM", "line": "MID", "is_goalkeeper": false, "x": 0.380, "y": 0.50 },
+        { "slot_index": 9, "slot_id": "RAM", "role": "RAM", "position": "RW", "line": "MID", "is_goalkeeper": false, "x": 0.375, "y": 0.81 },
+        { "slot_index": 10, "slot_id": "ST", "role": "ST", "position": "ST", "line": "FWD", "is_goalkeeper": false, "x": 0.468, "y": 0.50 }
+      ]
+    }
+  ]
+}
