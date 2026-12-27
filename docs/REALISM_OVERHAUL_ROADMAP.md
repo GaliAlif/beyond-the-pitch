@@ -85,5 +85,13 @@ This roadmap defines the strictly incremental, verified execution order from **P
 - [x] Integrate cleanly with `SaveManager` (preserving `SAVE_VERSION = 1` via optional root `"club_management"` block + legacy v1 compatibility) and `CareerManager`, and build 4 cohesive dark management UI panels (`TransferMarketView`, `NegotiationsView`, `ContractsView`, `SquadManagementView`) inside `CareerDashboard` with zero per-frame match overhead.
 - [x] **Official Approval Gate (2026-12-06)**: **26 / 26 suites passing — `966 / 966` assertions** (`13/13` headless unit suites `619/619` incl. Phase 12 `106/106` + `13/13` live OpenGL suites `347/347` incl. Phase 12 `48/48` and Phase 11 live perf `22/22` @ `469.5 FPS` uncapped), static validator (`113` GDScripts, `0` errors / `0` warnings), `0` shutdown leaks / `0` orphans / `0` leaked RIDs, `SaveManager.SAVE_VERSION = 1` preserved, and complete Phase 12 documentation (`PHASE12_{ARCHITECTURE,TRANSFER_MARKET,CONTRACTS,NEGOTIATION_SYSTEM,SAVE_COMPATIBILITY,QA_REPORT}.md` + `PROJECT_HEALTH_AUDIT_PHASE12.md`).
 
-### Phase 13 — Pending Explicit Authorization
-- [ ] Candidate directions documented in `docs/PROJECT_HEALTH_AUDIT_PHASE12.md` — not started; awaiting explicit approval.
+### Phase 13 — Career World & Competition Engine (`DESIGN COMPLETE — AWAITING USER APPROVAL`)
+- [x] **Milestone 13.0 — Architecture & Data Audit**: Completed deep source audit against Git checkpoint `main @ d1c5ba4` and authored complete Phase 13 design suite (`docs/PHASE13_ARCHITECTURE_BLUEPRINT.md`, `docs/PHASE13_IMPLEMENTATION_ROADMAP.md`, `docs/PHASE13_DATA_CONTRACTS.md`, `docs/PHASE13_QA_STRATEGY.md`, `docs/PHASE13_SAVE_COMPATIBILITY_DESIGN.md`).
+- [ ] **Milestone 13.1 — Squad-to-Match Bridge** (`SquadMatchBridge` bridging managed Starting XI & subs into `TeamRoster` / `FootballMatch`).
+- [ ] **Milestone 13.2 — Competition Domain Core** (`CompetitionData`, `SeasonData`, `FixtureData`, `MatchResultData`, `LeagueTableData`, `CompetitionRepository`).
+- [ ] **Milestone 13.3 — Fixture Generator & Season Calendar** (deterministic Circle-Method round-robin scheduler with even & odd/BYE handling).
+- [ ] **Milestone 13.4 — League Standings Engine** (`StandingsSystem` with `3*W + D`, configurable tie-breakers, and O(1) cache).
+- [ ] **Milestone 13.5 — Match Result Synchronization & Save v1** (`CompetitionResultSync`, `CompetitionManager`, idempotent home/away sync, optional `"competitions"` under `SAVE_VERSION = 1`).
+- [ ] **Milestone 13.6 — Season Progression & Career UI** (`CompetitionsView` in `CareerDashboard`, season completion & rollover, full visual & regression QA).
+
+*Status: `DESIGN COMPLETE — AWAITING USER APPROVAL`. No Phase 13 implementation files created.*
