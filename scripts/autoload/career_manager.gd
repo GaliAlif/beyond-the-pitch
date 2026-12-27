@@ -28,6 +28,8 @@ var recovery_options: Array[Dictionary] = []
 var _applied_match_ids: Dictionary = {}
 var management_repo: TransferMarketRepository = TransferMarketRepository.new()
 var transfer_market: TransferMarketSystem = TransferMarketSystem.new()
+var pending_match_mode: int = SquadMatchBridge.MatchMode.EXHIBITION
+var last_match_init_result: Dictionary = {}
 
 
 func _ready() -> void:
@@ -326,15 +328,90 @@ func perform_recovery(recovery_id: String) -> Dictionary:
 	return result
 
 
-func can_play_match() -> Dictionary:
+func can_play_match(home_formation: String = "4-3-3", away_formation: String = "4-4-2") -> Dictionary:
 	if player == null:
-		return {"allowed": false, "reason": "No active career."}
+		return {"allowed": false, "reason": "No active career.", "error_codes": [SquadMatchBridge.ERR_CAREER_PRO_INVALID]}
 	if player.energy < MIN_MATCH_ENERGY:
 		return {
 			"allowed": false,
-			"reason": "Too exhausted to play! Need at least %d energy (current: %d)." % [MIN_MATCH_ENERGY, player.energy]
+			"reason": "Too exhausted to play! Need at least %d energy (current: %d)." % [MIN_MATCH_ENERGY, player.energy],
+			"error_codes": []
 		}
-	return {"allowed": true, "reason": ""}
+	var squad_check: Dictionary = validate_career_match_squads(home_formation, away_formation)
+	if not bool(squad_check.get("ok", false)):
+		var errs: Array = squad_check.get("errors", []) as Array
+		var reason_text: String = str(errs[0]) if not errs.is_empty() else "Club squad does not meet legal matchday requirements."
+		return {
+			"allowed": false,
+			"reason": reason_text,
+			"error_codes": squad_check.get("error_codes", [])
+		}
+	return {"allowed": true, "reason": "", "error_codes": []}
+
+
+func validate_career_match_squads(home_formation: String = "4-3-3", away_formation: String = "4-4-2") -> Dictionary:
+	if player == null:
+		return {
+			"ok": false,
+			"error_codes": [SquadMatchBridge.ERR_CAREER_PRO_INVALID],
+			"errors": ["No active career player."]
+		}
+	var home_club: Dictionary = get_current_club()
+	var away_club: Dictionary = get_next_opponent_club()
+	var home_id: String = str(home_club.get("id", ""))
+	var away_id: String = str(away_club.get("id", ""))
+
+	var home_val: Dictionary = SquadMatchBridge.validate_managed_lineup(
+		management_repo, home_id, home_formation, true, player
+	)
+	if not bool(home_val.get("ok", false)):
+		return home_val
+
+	var away_val: Dictionary = SquadMatchBridge.validate_managed_lineup(
+		management_repo, away_id, away_formation, false, null
+	)
+	if not bool(away_val.get("ok", false)):
+		return away_val
+
+	return {"ok": true, "error_codes": [], "errors": []}
+
+
+func prepare_career_match(home_formation: String = "4-3-3", away_formation: String = "4-4-2") -> Dictionary:
+	var check: Dictionary = can_play_match(home_formation, away_formation)
+	if not bool(check.get("allowed", false)):
+		pending_match_mode = SquadMatchBridge.MatchMode.EXHIBITION
+		last_match_init_result = {
+			"ok": false,
+			"error_codes": check.get("error_codes", []),
+			"errors": [str(check.get("reason", "Cannot start career match."))]
+		}
+		return {"ok": false, "reason": str(check.get("reason", "")), "error_codes": check.get("error_codes", [])}
+	pending_match_mode = SquadMatchBridge.MatchMode.CAREER_FIXTURE
+	return {"ok": true, "reason": "", "error_codes": []}
+
+
+func consume_pending_match_mode(fallback_mode: int = SquadMatchBridge.MatchMode.EXHIBITION) -> int:
+	var mode: int = pending_match_mode if pending_match_mode == SquadMatchBridge.MatchMode.CAREER_FIXTURE else fallback_mode
+	pending_match_mode = SquadMatchBridge.MatchMode.EXHIBITION
+	return mode
+
+
+func build_match_roster_for_club(
+	p_team_id: int,
+	club: Dictionary,
+	p_formation_id: String,
+	p_attack_direction: int,
+	include_career_pro: bool,
+	mode: int = SquadMatchBridge.MatchMode.CAREER_FIXTURE
+) -> Dictionary:
+	var pro_ref: PlayerData = player if include_career_pro else null
+	# Authoritative managed repository is strictly used for CAREER_FIXTURE matches;
+	# standalone/non-career EXHIBITION launches intentionally use the generic TeamRoster path.
+	var repo_ref: TransferMarketRepository = management_repo if mode == SquadMatchBridge.MatchMode.CAREER_FIXTURE else null
+	return SquadMatchBridge.build_team_roster(
+		p_team_id, club, p_formation_id, p_attack_direction,
+		repo_ref, pro_ref, TeamRoster.DEFAULT_BENCH_SIZE, mode
+	)
 
 
 func apply_match_result(stats: MatchStats) -> Dictionary:

@@ -378,9 +378,9 @@ func _on_menu_pressed() -> void:
 
 
 func _on_kickoff_pressed() -> void:
-	var check: Dictionary = CareerManager.can_play_match()
-	if not bool(check.get("allowed", false)):
-		_match_warning_label.text = str(check.get("reason", "Cannot play match."))
+	var prep: Dictionary = CareerManager.prepare_career_match()
+	if not bool(prep.get("ok", false)):
+		_match_warning_label.text = str(prep.get("reason", "Cannot play match."))
 		return
 	AudioManager.play_sfx("whistle")
 	GameManager.go_to_match()

@@ -9,6 +9,7 @@ const FOOTBALLER_SCENE: PackedScene = preload("res://scenes/match/match_football
 @export var match_duration_seconds: float = 90.0
 @export var home_formation_id: String = "4-3-3"
 @export var away_formation_id: String = "4-4-2"
+@export var default_match_mode: int = SquadMatchBridge.MatchMode.EXHIBITION
 
 @onready var _pitch_renderer: PitchRenderer = $PitchRenderer
 @onready var _match_camera: MatchCamera = $MatchCamera
@@ -41,6 +42,12 @@ const FOOTBALLER_SCENE: PackedScene = preload("res://scenes/match/match_football
 
 var home_roster: TeamRoster = null
 var away_roster: TeamRoster = null
+var active_match_mode: int = SquadMatchBridge.MatchMode.EXHIBITION
+var initialization_ok: bool = false
+var last_init_error_codes: Array[String] = []
+var last_init_errors: Array[String] = []
+var home_roster_used_fallback: bool = false
+var away_roster_used_fallback: bool = false
 
 var _home_club: Dictionary = {}
 var _away_club: Dictionary = {}
@@ -91,12 +98,35 @@ var _hud_last_ctrl_sp_type: String = ""
 
 
 func _ready() -> void:
-	# Allow standalone scene preview in Godot editor if launched directly
+	active_match_mode = CareerManager.consume_pending_match_mode(default_match_mode)
+	initialization_ok = false
+	last_init_error_codes.clear()
+	last_init_errors.clear()
+	home_roster_used_fallback = false
+	away_roster_used_fallback = false
+
+	# Allow standalone scene preview in Godot editor if launched directly as EXHIBITION
 	if not CareerManager.has_active_career():
+		if active_match_mode == SquadMatchBridge.MatchMode.CAREER_FIXTURE:
+			_abort_match_initialization([SquadMatchBridge.ERR_CAREER_PRO_INVALID], ["Cannot start career fixture: no active career loaded."])
+			return
 		CareerManager.start_new_career("Bima Pratama", 16, "Indonesia", "ST", "Right")
 
 	_home_club = CareerManager.get_current_club()
 	_away_club = CareerManager.get_next_opponent_club()
+
+	# Phase 13.1: Validate and build BOTH rosters via SquadMatchBridge BEFORE MatchManager.start_match()
+	# so failed CAREER_FIXTURE validation stops cleanly with zero partial match state and zero duplicate builds.
+	var built: Dictionary = _build_validated_rosters(_home_club, _away_club, home_formation_id, away_formation_id)
+	if not bool(built.get("ok", false)):
+		_abort_match_initialization(
+			built.get("error_codes", []) as Array,
+			built.get("errors", []) as Array
+		)
+		return
+
+	var prebuilt_home: TeamRoster = built["home_roster"] as TeamRoster
+	var prebuilt_away: TeamRoster = built["away_roster"] as TeamRoster
 
 	MatchManager.start_match(_home_club, _away_club, match_duration_seconds)
 
@@ -122,7 +152,20 @@ func _ready() -> void:
 	_resume_btn.pressed.connect(_toggle_pause)
 	_end_match_btn.pressed.connect(_on_end_match_early_pressed)
 
-	_spawn_teams(CareerManager.player, _home_club, _away_club, home_formation_id, away_formation_id)
+	if not _spawn_teams(CareerManager.player, _home_club, _away_club, home_formation_id, away_formation_id, prebuilt_home, prebuilt_away):
+		MatchManager.reset_match()
+		_abort_match_initialization([SquadMatchBridge.ERR_ROSTER_VALIDATION_FAILED], ["Failed to spawn validated match rosters."])
+		return
+
+	initialization_ok = true
+	CareerManager.last_match_init_result = {
+		"ok": true,
+		"mode": active_match_mode,
+		"home_used_fallback": home_roster_used_fallback,
+		"away_used_fallback": away_roster_used_fallback,
+		"error_codes": [],
+		"errors": []
+	}
 	_setup_presentation_layer()
 	_reset_positions_for_kickoff()
 	_presentation.on_kickoff(_referee_anim)
@@ -135,6 +178,63 @@ func _ready() -> void:
 		away_formation_id
 	], 1.5)
 	AudioManager.play_sfx("whistle")
+
+
+func _abort_match_initialization(codes: Array, errs: Array) -> void:
+	initialization_ok = false
+	last_init_error_codes.clear()
+	last_init_errors.clear()
+	for c in codes:
+		last_init_error_codes.append(String(c))
+	for e in errs:
+		last_init_errors.append(String(e))
+	home_roster = null
+	away_roster = null
+	_all_players.clear()
+	_home_players.clear()
+	_away_players.clear()
+	_user_player = null
+	_career_pro_player = null
+	set_physics_process(false)
+	CareerManager.last_match_init_result = {
+		"ok": false,
+		"mode": active_match_mode,
+		"error_codes": last_init_error_codes.duplicate(),
+		"errors": last_init_errors.duplicate()
+	}
+	push_warning("FootballMatch: Initialization halted (%s): %s" % [
+		", ".join(PackedStringArray(last_init_error_codes)),
+		"; ".join(PackedStringArray(last_init_errors))
+	])
+
+
+func _build_validated_rosters(
+	home_club: Dictionary,
+	away_club: Dictionary,
+	p_home_formation: String,
+	p_away_formation: String
+) -> Dictionary:
+	var home_res: Dictionary = CareerManager.build_match_roster_for_club(
+		0, home_club, p_home_formation, 1, true, active_match_mode
+	)
+	if not bool(home_res.get("ok", false)):
+		return home_res
+
+	var away_res: Dictionary = CareerManager.build_match_roster_for_club(
+		1, away_club, p_away_formation, -1, false, active_match_mode
+	)
+	if not bool(away_res.get("ok", false)):
+		return away_res
+
+	home_roster_used_fallback = bool(home_res.get("used_fallback", false))
+	away_roster_used_fallback = bool(away_res.get("used_fallback", false))
+	return {
+		"ok": true,
+		"home_roster": home_res["roster"],
+		"away_roster": away_res["roster"],
+		"error_codes": [],
+		"errors": []
+	}
 
 
 func _exit_tree() -> void:
@@ -171,11 +271,13 @@ func apply_formations(p_home_formation: String, p_away_formation: String) -> boo
 
 
 func _spawn_teams(
-	user_data: PlayerData,
+	_user_data: PlayerData,
 	home_club: Dictionary,
 	away_club: Dictionary,
 	p_home_formation: String,
-	p_away_formation: String
+	p_away_formation: String,
+	prebuilt_home: TeamRoster = null,
+	prebuilt_away: TeamRoster = null
 ) -> bool:
 	# Cleanly free any previous match entities immediately to avoid duplicate nodes
 	for child in _players_layer.get_children():
@@ -193,8 +295,16 @@ func _spawn_teams(
 		push_error("FootballMatch: Missing validated FormationData for spawning.")
 		return false
 
-	home_roster = TeamRoster.build_for_club(0, home_club, home_form.id, 1, user_data)
-	away_roster = TeamRoster.build_for_club(1, away_club, away_form.id, -1, null)
+	if prebuilt_home != null and prebuilt_away != null:
+		home_roster = prebuilt_home
+		away_roster = prebuilt_away
+	else:
+		var built: Dictionary = _build_validated_rosters(home_club, away_club, home_form.id, away_form.id)
+		if not bool(built.get("ok", false)):
+			push_error("FootballMatch: Roster validation failed: %s" % "; ".join(PackedStringArray(built.get("errors", []))))
+			return false
+		home_roster = built["home_roster"] as TeamRoster
+		away_roster = built["away_roster"] as TeamRoster
 
 	var home_valid: Dictionary = home_roster.validate()
 	if not bool(home_valid.get("ok", false)):
