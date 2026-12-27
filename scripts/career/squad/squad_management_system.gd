@@ -15,6 +15,163 @@ const RECOMMENDED_DEPTH: Dictionary = {
 	"FWD": 4
 }
 
+const MIN_LEGAL_SQUAD_SIZE: int = 11
+const MIN_OPERATIONAL_SQUAD_SIZE: int = 12
+const MIN_GOALKEEPERS: int = 1
+
+const ERR_REPO_UNINITIALIZED: String = "ERR_REPO_UNINITIALIZED"
+const ERR_CLUB_NOT_FOUND: String = "ERR_CLUB_NOT_FOUND"
+const ERR_INSUFFICIENT_PLAYERS: String = "ERR_INSUFFICIENT_PLAYERS"
+const ERR_NO_GOALKEEPER: String = "ERR_NO_GOALKEEPER"
+const ERR_SELLING_CLUB_MIN_SQUAD: String = "ERR_SELLING_CLUB_MIN_SQUAD"
+const ERR_SELLING_CLUB_MIN_GK: String = "ERR_SELLING_CLUB_MIN_GK"
+
+
+## Evaluates a club's squad integrity without mutating repository state.
+## Distinguishes LEGAL (matchday eligibility: >= 11 available players, >= 1 available GK)
+## from OPERATIONAL (transfer settlement floor: >= 12 available players, >= 1 available GK).
+## Deduplicates player_ids, excludes invalid/unavailable/transferred-out listings,
+## and supports optional post-departure simulation via exclude_player_id.
+static func evaluate_squad_integrity(
+	repo: TransferMarketRepository,
+	club_id: String,
+	exclude_player_id: String = ""
+) -> Dictionary:
+	if repo == null or not repo.is_initialized:
+		return {
+			"ok": false,
+			"is_legal": false,
+			"is_operational": false,
+			"available_players": 0,
+			"available_gks": 0,
+			"duplicate_ids_skipped": 0,
+			"invalid_listings_skipped": 0,
+			"legal_error_codes": [ERR_REPO_UNINITIALIZED],
+			"legal_errors": ["Transfer repository is not initialized."],
+			"operational_error_codes": [ERR_REPO_UNINITIALIZED],
+			"operational_errors": ["Transfer repository is not initialized."]
+		}
+	if club_id.is_empty() or not repo.has_club(club_id):
+		return {
+			"ok": false,
+			"is_legal": false,
+			"is_operational": false,
+			"available_players": 0,
+			"available_gks": 0,
+			"duplicate_ids_skipped": 0,
+			"invalid_listings_skipped": 0,
+			"legal_error_codes": [ERR_CLUB_NOT_FOUND],
+			"legal_errors": ["Club '%s' not found." % club_id],
+			"operational_error_codes": [ERR_CLUB_NOT_FOUND],
+			"operational_errors": ["Club '%s' not found." % club_id]
+		}
+
+	var seen_ids: Dictionary = {}
+	var available_players: int = 0
+	var available_gks: int = 0
+	var duplicate_skips: int = 0
+	var invalid_skips: int = 0
+
+	for key in repo.players_by_id.keys():
+		var listing: TransferPlayerListing = repo.players_by_id[key] as TransferPlayerListing
+		if listing == null:
+			invalid_skips += 1
+			continue
+		if listing.club_id != club_id:
+			continue
+		if not exclude_player_id.is_empty() and listing.player_id == exclude_player_id:
+			continue
+		if listing.player_id.is_empty():
+			invalid_skips += 1
+			continue
+		if seen_ids.has(listing.player_id):
+			duplicate_skips += 1
+			continue
+		seen_ids[listing.player_id] = true
+
+		if listing.player_data == null or not bool(listing.validate().get("ok", false)):
+			invalid_skips += 1
+			continue
+		if not listing.is_available or listing.availability == TransferPlayerListing.Availability.UNAVAILABLE:
+			continue
+
+		available_players += 1
+		if listing.get_position() == "GK":
+			available_gks += 1
+
+	var legal_codes: Array[String] = []
+	var legal_errs: Array[String] = []
+	if available_players < MIN_LEGAL_SQUAD_SIZE:
+		legal_codes.append(ERR_INSUFFICIENT_PLAYERS)
+		legal_errs.append("Club '%s' has only %d available players (minimum %d required for a legal matchday squad)." % [
+			club_id, available_players, MIN_LEGAL_SQUAD_SIZE
+		])
+	if available_gks < MIN_GOALKEEPERS:
+		legal_codes.append(ERR_NO_GOALKEEPER)
+		legal_errs.append("Club '%s' has %d available goalkeepers (minimum %d required)." % [
+			club_id, available_gks, MIN_GOALKEEPERS
+		])
+
+	var op_codes: Array[String] = []
+	var op_errs: Array[String] = []
+	if available_players < MIN_OPERATIONAL_SQUAD_SIZE:
+		op_codes.append(ERR_SELLING_CLUB_MIN_SQUAD)
+		op_errs.append("Club '%s' would have %d available players (minimum operational threshold of %d required)." % [
+			club_id, available_players, MIN_OPERATIONAL_SQUAD_SIZE
+		])
+	if available_gks < MIN_GOALKEEPERS:
+		op_codes.append(ERR_SELLING_CLUB_MIN_GK)
+		op_errs.append("Club '%s' would have %d available goalkeepers (minimum %d required)." % [
+			club_id, available_gks, MIN_GOALKEEPERS
+		])
+
+	var is_legal: bool = legal_codes.is_empty()
+	var is_operational: bool = op_codes.is_empty()
+	return {
+		"ok": is_legal,
+		"is_legal": is_legal,
+		"is_operational": is_operational,
+		"available_players": available_players,
+		"available_gks": available_gks,
+		"duplicate_ids_skipped": duplicate_skips,
+		"invalid_listings_skipped": invalid_skips,
+		"legal_error_codes": legal_codes,
+		"legal_errors": legal_errs,
+		"operational_error_codes": op_codes,
+		"operational_errors": op_errs
+	}
+
+
+## Validates that removing or selling departing_player_id keeps club_id at or above the
+## operational threshold (>= 12 available registered players and >= 1 available GK).
+static func validate_selling_club_after_departure(
+	repo: TransferMarketRepository,
+	club_id: String,
+	departing_player_id: String
+) -> Dictionary:
+	var post: Dictionary = evaluate_squad_integrity(repo, club_id, departing_player_id)
+	var op_codes: Array = post.get("operational_error_codes", []) as Array
+	var op_errs: Array = post.get("operational_errors", []) as Array
+	if not bool(post.get("is_operational", false)):
+		var primary_code: String = str(op_codes[0]) if not op_codes.is_empty() else ERR_SELLING_CLUB_MIN_SQUAD
+		var primary_err: String = str(op_errs[0]) if not op_errs.is_empty() else "Club would fall below minimum operational squad."
+		return {
+			"ok": false,
+			"error_code": primary_code,
+			"error_codes": op_codes,
+			"error": primary_err,
+			"post_available_players": int(post.get("available_players", 0)),
+			"post_available_gks": int(post.get("available_gks", 0))
+		}
+	return {
+		"ok": true,
+		"error_code": "",
+		"error_codes": [],
+		"error": "",
+		"post_available_players": int(post.get("available_players", 0)),
+		"post_available_gks": int(post.get("available_gks", 0))
+	}
+
 
 static func get_squad_overview(
 	repo: TransferMarketRepository,
@@ -275,6 +432,11 @@ static func remove_transferred_player(
 		return {"ok": false, "error": "Player '%s' is not registered at club '%s'." % [player_id, club_id]}
 	if not destination_club_id.is_empty() and not repo.has_club(destination_club_id):
 		return {"ok": false, "error": "Destination club '%s' does not exist." % destination_club_id}
+
+	# Enforce operational squad floor (>= 12 available players, >= 1 available GK) before any mutation
+	var integrity_check: Dictionary = validate_selling_club_after_departure(repo, club_id, player_id)
+	if not bool(integrity_check.get("ok", false)):
+		return integrity_check
 
 	listing.club_id = destination_club_id
 	if listing.player_data != null:

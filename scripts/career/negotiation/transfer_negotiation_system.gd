@@ -95,6 +95,11 @@ static func submit_offer(
 	if listing.availability == TransferPlayerListing.Availability.NOT_FOR_SALE or listing.availability == TransferPlayerListing.Availability.UNAVAILABLE:
 		return {"ok": false, "error": "%s is currently marked Not For Sale." % listing.get_name()}
 
+	# Enforce selling-club operational minimum squad (>= 12 available players, >= 1 GK after sale)
+	var seller_guard: Dictionary = SquadManagementSystem.validate_selling_club_after_departure(repo, listing.club_id, player_id)
+	if not bool(seller_guard.get("ok", false)):
+		return seller_guard
+
 	var buyer: Dictionary = repo.get_club(buying_club_id)
 	var budget: int = int(buyer.get("transfer_budget", 0))
 	if initial_fee > budget:
@@ -408,6 +413,11 @@ static func complete_transfer(
 	# Pre-validate all contract terms BEFORE any financial or squad mutation (strict atomicity guarantee)
 	if fee <= 0 or proposed_wage <= 0 or duration_seasons < 1 or duration_seasons > 5 or release_clause < 0 or signing_bonus < 0:
 		return {"ok": false, "error": "Invalid transfer or personal contract terms; transaction aborted atomically."}
+
+	# Re-verify selling-club operational minimum squad BEFORE recording tx_id or mutating any state
+	var seller_guard: Dictionary = SquadManagementSystem.validate_selling_club_after_departure(repo, offer.selling_club_id, offer.player_id)
+	if not bool(seller_guard.get("ok", false)):
+		return seller_guard
 
 	var total_upfront: int = fee + signing_bonus
 
